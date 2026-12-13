@@ -1,73 +1,41 @@
-![Screenshot App](https://raw.githubusercontent.com/brzozanet/psnd-target/refs/heads/main/assets/screen-psnd-target-100.jpg)
+# Swing High & Swing Low [brzozanet]
 
-# 🚀 PSND Target [brzozanet]
+Wskaźnik Pine Script v6 rozpoznaje układy Swing High i Swing Low na zamkniętych świecach interwału H1. Linie są widoczne na interwale H1 oraz na wszystkich mniejszych interwałach.
 
-Wskaźnik **PSND Target [brzozanet]** dla TradingView, napisany w Pine Script v6, określa oczekiwany poziom ceny dla bieżącego dnia handlowego według strategii PSND.
+## ⚙️ Działanie
 
-Wskaźnik jest przeznaczony przede wszystkim do rynku Forex. Nie rysuje celu dla soboty i niedzieli, a następny poziom po weekendzie jest wyliczany z ostatniego dnia handlowego.
+### Swing High
 
-## ⚙️ Działanie wskaźnika
+Swing High wymaga dwóch kolejnych świec H1:
 
-Wskaźnik analizuje dane poprzedniego dnia handlowego i przenosi wynik do dnia aktualnego:
+1. Pierwsza świeca jest zielona,
+2. Druga świeca jest czerwona,
+3. Cena `close` pierwszej świecy jest równa cenie `open` drugiej z uwzględnieniem ustawionej tolerancji.
 
-1. Pobiera otwarcie, minimum i maksimum poprzedniego dnia handlowego.
-2. Oblicza poziom docelowy według wzoru:
+Poziom linii jest wyznaczany przez koniec dłuższego górnego knota jednej z tych dwóch świec. Domyślnie linia jest cienka, kropkowana i zielona. Na początku linii, bezpośrednio nad poziomem, znajduje się napis `SWING HIGH` w kolorze linii, małą czcionką i wyrównaniem tekstu do lewej. Pierwsza litera napisu jest ustawiona dokładnie w punkcie początku linii.
 
-   `Cel = Low poprzedniego dnia + (High poprzedniego dnia - Open poprzedniego dnia)`
+### Swing Low
 
-3. Rysuje poziom celu na wykresie dla aktualnego dnia handlowego.
-4. Linia pozostaje aktywna do północy bieżącego dnia w ustawionej strefie czasowej albo do momentu dotknięcia poziomu przez cenę.
-5. Po zrealizowaniu celu linia i dymek zmieniają kolor z żółtego na zielony.
-6. Dymek pokazuje cenę celu oraz status `ZREALIZOWANY`, jeśli cena dotknęła poziomu.
+Swing Low wymaga dwóch kolejnych świec H1:
 
-Przykład: w piątek wskaźnik analizuje dane czwartku i wylicza cel dla bieżącego dnia, czyli piątku.
+1. Pierwsza świeca jest czerwona,
+2. Druga świeca jest zielona,
+3. Cena `close` pierwszej świecy jest równa cenie `open` drugiej z uwzględnieniem ustawionej tolerancji.
 
-Po weekendzie wskaźnik pomija sobotę i niedzielę. Na przykład w poniedziałek dane pomiarowe pochodzą z ostatniego poprzedzającego dnia handlowego, czyli piątku.
+Poziom linii jest wyznaczany przez koniec dłuższego dolnego knota jednej z tych dwóch świec. Domyślnie linia jest cienka, kropkowana i czerwona. Na początku linii, bezpośrednio pod poziomem, znajduje się napis `SWING LOW` w kolorze linii, małą czcionką i wyrównaniem tekstu do lewej. Pierwsza litera napisu jest ustawiona dokładnie w punkcie początku linii.
 
-## 📊 Interpretacja
+## 🎛️ Ustawienia
 
-Linia reprezentuje poziom cenowy wyliczony przez wskaźnik według strategii PSND. Dymek umożliwia szybkie odczytanie dokładnej ceny celu oraz informacji o jego realizacji w bieżącej sesji.
+- Długość linii wyrażona liczbą godzinowych jednostek czasu, domyślnie 20,
+- Tolerancja dopasowania cen wyrażona w tickach, domyślnie 1; wartość 0 oznacza dokładne porównanie,
+- Niezależny kolor linii Swing High i Swing Low,
+- Grubość każdej linii od 1 do 5,
+- Styl ciągły, kreskowany lub kropkowany.
 
-Wskaźnik nie generuje sygnałów kupna ani sprzedaży, nie daje gwarancji osiągnięcia celu i nie podejmuje decyzji transakcyjnych za użytkownika.
+Detekcja korzysta wyłącznie z ukończonych świec H1, dzięki czemu nie przesuwa historycznych poziomów podczas aktualizacji bieżącej świecy.
 
-## 🎯 Funkcja i przeznaczenie
+## ⚠️ Ograniczenia
 
-Wskaźnik ma wyłącznie funkcję informacyjną, wspierającą i ułatwiającą analizę techniczną według strategii PSND. Ma pomóc w zaznaczaniu poziomu ceny na wykresie i obserwacji jego realizacji.
+Tolerancja jest liczona w minimalnych krokach notowania instrumentu. Zwiększenie wartości może uwzględnić więcej mikroróżnic między cenami, ale jednocześnie zwiększa ryzyko oznaczenia układów o nieco przesuniętych poziomach.
 
-Nie należy traktować poziomu wskazanego przez wskaźnik jako gwarancji ruchu rynku lub jednoznacznej rekomendacji inwestycyjnej.
-
-## 🔧 Ustawienia
-
-### Dzień
-
-- **Strefa czasowa IANA** - domyślnie `Europe/Warsaw`; można użyć innej strefy, np. `Etc/UTC`, `America/New_York` lub `Asia/Tokyo`.
-
-### Linia celu
-
-- **Kolor linii** - domyślnie żółty; kolor przed zrealizowaniem celu.
-- **Kolor po zrealizowaniu** - domyślnie zielony.
-- **Grubość linii** - zakres od 1 do 5.
-- **Styl linii** - ciągła, kreskowana lub kropkowana; domyślnie kropkowana.
-
-### Etykieta
-
-- **Pokazuj etykietę celu** - włącza lub wyłącza dymek celu.
-- **Wielkość tekstu** - bardzo mała, mała, normalna, duża lub bardzo duża; domyślnie normalna.
-
-## 🎨 Dostosowanie
-
-Główne elementy można zmieniać w ustawieniach wskaźnika:
-
-- strefę czasową,
-- kolor linii przed realizacją,
-- kolor linii i dymku po realizacji,
-- grubość i styl linii,
-- widoczność i wielkość dymku.
-
-## ⚠️ Ograniczenia i ryzyko
-
-Wskaźnik działa w oparciu o dane otwarcia, maksimum i minimum dostępnych na wykresie świec. Wyniki mogą się różnić w zależności od instrumentu, interwału, źródła danych, strefy czasowej i specyfiki sesji.
-
-Żadna strategia nie ma 100% skuteczności. Każda metoda analizowania rynku może generować zarówno trafne, jak i błędne przewidywania.
-
-Jako autor wskaźnika nie biorę żadnej odpowiedzialności za jakiekolwiek ewentualne straty finansowe wynikłe z jego używania. Użytkownik ponosi pełną odpowiedzialność za własne decyzje, zarządzanie ryzykiem i wszelkie działania na rynku.
+Wskaźnik pełni wyłącznie funkcję informacyjną i nie stanowi rekomendacji inwestycyjnej.
