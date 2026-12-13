@@ -1,4 +1,6 @@
-# Swing High & Swing Low [brzozanet]
+![Screenshot App](https://raw.githubusercontent.com/brzozanet/swing-high-swing-low/refs/heads/main/assets/screen-shsl-100.jpg)
+
+# 🚀 Swing High & Swing Low [brzozanet]
 
 Wskaźnik Pine Script v6 rozpoznaje układy Swing High i Swing Low na zamkniętych świecach interwału H1. Linie są widoczne na interwale H1 oraz na wszystkich mniejszych interwałach.
 
